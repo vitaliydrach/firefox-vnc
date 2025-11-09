@@ -15,6 +15,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && update-ca-certificates \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
+# Install multimedia libraries and codecs (Ubuntu 24.04)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    libavcodec-extra \
+    gstreamer1.0-libav \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 # Create a non-root user
 RUN useradd -m -s /bin/bash $USERNAME && \
     adduser $USERNAME sudo && \
